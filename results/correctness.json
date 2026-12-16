@@ -1,0 +1,32 @@
+{
+ "toy": {
+  "points": 12,
+  "distinct_points": 11,
+  "vertices_incl_corners": 14,
+  "edges": 36,
+  "triangles": 23,
+  "empty_circle_violations_exact": 0,
+  "equal_to_qhull": true,
+  "original_code_gives_same_edges": true
+ },
+ "random_sets": {
+  "float": {
+   "sets": 20,
+   "points_per_set": 2000,
+   "equal_to_qhull": 10,
+   "sets_with_illegal_edges_exact": 10,
+   "illegal_edges_total_exact": 13
+  },
+  "double": {
+   "sets": 20,
+   "points_per_set": 2000,
+   "equal_to_qhull": 20,
+   "sets_with_illegal_edges_exact": 0,
+   "illegal_edges_total_exact": 0
+  }
+ },
+ "tests_equal_3_plus_2_flips": {
+  "insertions": 30000,
+  "exceptions": 0
+ }
+}

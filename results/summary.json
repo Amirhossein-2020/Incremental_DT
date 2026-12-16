@@ -1,0 +1,268 @@
+{
+ "correctness": {
+  "toy": {
+   "points": 12,
+   "distinct_points": 11,
+   "vertices_incl_corners": 14,
+   "edges": 36,
+   "triangles": 23,
+   "empty_circle_violations_exact": 0,
+   "equal_to_qhull": true,
+   "original_code_gives_same_edges": true
+  },
+  "random_sets": {
+   "float": {
+    "sets": 20,
+    "points_per_set": 2000,
+    "equal_to_qhull": 10,
+    "sets_with_illegal_edges_exact": 10,
+    "illegal_edges_total_exact": 13
+   },
+   "double": {
+    "sets": 20,
+    "points_per_set": 2000,
+    "equal_to_qhull": 20,
+    "sets_with_illegal_edges_exact": 0,
+    "illegal_edges_total_exact": 0
+   }
+  },
+  "tests_equal_3_plus_2_flips": {
+   "insertions": 30000,
+   "exceptions": 0
+  }
+ },
+ "cost": [
+  {
+   "n": 100,
+   "runs": 4,
+   "locate_steps": 8.9325,
+   "locate_over_sqrt_n": 0.8932,
+   "incircle_tests": 8.165,
+   "flips": 2.5825,
+   "us_per_insertion": 0.9225
+  },
+  {
+   "n": 300,
+   "runs": 4,
+   "locate_steps": 14.88,
+   "locate_over_sqrt_n": 0.8591,
+   "incircle_tests": 8.5833,
+   "flips": 2.7917,
+   "us_per_insertion": 0.969
+  },
+  {
+   "n": 1000,
+   "runs": 4,
+   "locate_steps": 26.8255,
+   "locate_over_sqrt_n": 0.8483,
+   "incircle_tests": 8.808,
+   "flips": 2.904,
+   "us_per_insertion": 1.1877
+  },
+  {
+   "n": 3000,
+   "runs": 4,
+   "locate_steps": 45.7944,
+   "locate_over_sqrt_n": 0.8361,
+   "incircle_tests": 8.921,
+   "flips": 2.9605,
+   "us_per_insertion": 1.5995
+  },
+  {
+   "n": 10000,
+   "runs": 2,
+   "locate_steps": 84.021,
+   "locate_over_sqrt_n": 0.8402,
+   "incircle_tests": 8.9571,
+   "flips": 2.9785,
+   "us_per_insertion": 4.476
+  },
+  {
+   "n": 30000,
+   "runs": 2,
+   "locate_steps": 144.8702,
+   "locate_over_sqrt_n": 0.8364,
+   "incircle_tests": 8.9756,
+   "flips": 2.9875,
+   "us_per_insertion": 11.5975
+  }
+ ],
+ "order": [
+  {
+   "order": "random",
+   "n": 10000,
+   "locate_steps": 84.5358,
+   "incircle_tests": 8.9893,
+   "flips": 2.9946,
+   "max_flips": 9,
+   "time_ms": 44.599
+  },
+  {
+   "order": "sorted by x",
+   "n": 10000,
+   "locate_steps": 30.1411,
+   "incircle_tests": 14.5848,
+   "flips": 5.7924,
+   "max_flips": 13,
+   "time_ms": 15.908
+  },
+  {
+   "order": "Hilbert curve",
+   "n": 10000,
+   "locate_steps": 3.3383,
+   "incircle_tests": 11.488,
+   "flips": 4.2438,
+   "max_flips": 19,
+   "time_ms": 9.506
+  }
+ ],
+ "enclosing": [
+  {
+   "scale": 1,
+   "real": "float",
+   "missing_delaunay_edges": 7,
+   "missing_that_are_hull_edges": 5,
+   "extra_edges": 0,
+   "valid_triangulation_of_all_vertices": true
+  },
+  {
+   "scale": 1,
+   "real": "double",
+   "missing_delaunay_edges": 7,
+   "missing_that_are_hull_edges": 5,
+   "extra_edges": 0,
+   "valid_triangulation_of_all_vertices": true
+  },
+  {
+   "scale": 2,
+   "real": "float",
+   "missing_delaunay_edges": 4,
+   "missing_that_are_hull_edges": 4,
+   "extra_edges": 0,
+   "valid_triangulation_of_all_vertices": true
+  },
+  {
+   "scale": 2,
+   "real": "double",
+   "missing_delaunay_edges": 4,
+   "missing_that_are_hull_edges": 4,
+   "extra_edges": 0,
+   "valid_triangulation_of_all_vertices": true
+  },
+  {
+   "scale": 5,
+   "real": "float",
+   "missing_delaunay_edges": 1,
+   "missing_that_are_hull_edges": 1,
+   "extra_edges": 0,
+   "valid_triangulation_of_all_vertices": true
+  },
+  {
+   "scale": 5,
+   "real": "double",
+   "missing_delaunay_edges": 1,
+   "missing_that_are_hull_edges": 1,
+   "extra_edges": 0,
+   "valid_triangulation_of_all_vertices": true
+  },
+  {
+   "scale": 10,
+   "real": "float",
+   "missing_delaunay_edges": 0,
+   "missing_that_are_hull_edges": 0,
+   "extra_edges": 0,
+   "valid_triangulation_of_all_vertices": true
+  },
+  {
+   "scale": 10,
+   "real": "double",
+   "missing_delaunay_edges": 0,
+   "missing_that_are_hull_edges": 0,
+   "extra_edges": 0,
+   "valid_triangulation_of_all_vertices": true
+  },
+  {
+   "scale": 100,
+   "real": "float",
+   "missing_delaunay_edges": 0,
+   "missing_that_are_hull_edges": 0,
+   "extra_edges": 0,
+   "valid_triangulation_of_all_vertices": true
+  },
+  {
+   "scale": 100,
+   "real": "double",
+   "missing_delaunay_edges": 0,
+   "missing_that_are_hull_edges": 0,
+   "extra_edges": 0,
+   "valid_triangulation_of_all_vertices": true
+  }
+ ],
+ "bad_input": [
+  {
+   "n": 100,
+   "total_flips_bad_input": 2499,
+   "max_flips_one_insertion": 52,
+   "total_flips_random_input": 253,
+   "float_build_finished": true
+  },
+  {
+   "n": 200,
+   "total_flips_bad_input": 8566,
+   "max_flips_one_insertion": 102,
+   "total_flips_random_input": 524,
+   "float_build_finished": true
+  },
+  {
+   "n": 400,
+   "total_flips_bad_input": 28570,
+   "max_flips_one_insertion": 198,
+   "total_flips_random_input": 1169,
+   "float_build_finished": false
+  },
+  {
+   "n": 800,
+   "total_flips_bad_input": 85720,
+   "max_flips_one_insertion": 399,
+   "total_flips_random_input": 2231,
+   "float_build_finished": false
+  },
+  {
+   "n": 1600,
+   "total_flips_bad_input": 262929,
+   "max_flips_one_insertion": 794,
+   "total_flips_random_input": 4670,
+   "float_build_finished": false
+  },
+  {
+   "n": 3200,
+   "total_flips_bad_input": 817432,
+   "max_flips_one_insertion": 1573,
+   "total_flips_random_input": 9525,
+   "float_build_finished": ""
+  }
+ ],
+ "float_failure": {
+  "insertion": 121,
+  "new_point": [
+   0.10000000149011612,
+   0.8325083255767822
+  ],
+  "a": [
+   -1,
+   -1
+  ],
+  "b": [
+   0.10000000149011612,
+   0.8323715329170227
+  ],
+  "d": [
+   0.10000000149011612,
+   0.8306838870048523
+  ],
+  "float_incircle_value": 2.3283064365386963e-10,
+  "exact_incircle_value": -4.6330400762782624e-10,
+  "float_says_inside": true,
+  "exactly_inside": false
+ }
+}

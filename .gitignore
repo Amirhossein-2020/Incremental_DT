@@ -1,0 +1,7 @@
+experiments/bin/
+experiments/build/
+experiments/work/
+__pycache__/
+*.pyc
+/delaunay
+/delaunay.exe

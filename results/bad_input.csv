@@ -1,0 +1,7 @@
+n,total_flips_bad_input,max_flips_one_insertion,total_flips_random_input,float_build_finished
+100,2499,52,253,True
+200,8566,102,524,True
+400,28570,198,1169,False
+800,85720,399,2231,False
+1600,262929,794,4670,False
+3200,817432,1573,9525,

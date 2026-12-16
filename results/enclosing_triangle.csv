@@ -1,0 +1,11 @@
+scale,real,missing_delaunay_edges,missing_that_are_hull_edges,extra_edges,valid_triangulation_of_all_vertices
+1,float,7,5,0,True
+1,double,7,5,0,True
+2,float,4,4,0,True
+2,double,4,4,0,True
+5,float,1,1,0,True
+5,double,1,1,0,True
+10,float,0,0,0,True
+10,double,0,0,0,True
+100,float,0,0,0,True
+100,double,0,0,0,True

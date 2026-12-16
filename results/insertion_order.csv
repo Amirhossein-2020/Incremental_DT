@@ -1,0 +1,4 @@
+order,n,locate_steps,incircle_tests,flips,max_flips,time_ms
+random,10000,84.5358,8.9893,2.9946,9,44.599
+sorted by x,10000,30.1411,14.5848,5.7924,13,15.908
+Hilbert curve,10000,3.3383,11.488,4.2438,19,9.506
