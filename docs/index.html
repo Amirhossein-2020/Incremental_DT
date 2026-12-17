@@ -29,6 +29,8 @@
   --bad-wash: rgba(215, 38, 61, 0.10);
   --newpt: #f08c00;
   --vor: #6a4ce2;
+  --cross: #a31fa8;
+  --keep: #17a37a;
   --vor-wash: rgba(106, 76, 226, 0.10);
   --font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
@@ -72,7 +74,7 @@ b, strong { font-weight: 650; }
 em { font-style: italic; }
 code, .mono { font-family: var(--mono); font-size: 0.86em; }
 .c-walk { color: var(--walk); } .c-legal { color: var(--legal); } .c-bad { color: var(--bad); }
-.c-new { color: var(--newpt); } .c-vor { color: var(--vor); } .c-ink2 { color: var(--ink2); }
+.c-new { color: var(--newpt); } .c-cross { color: var(--cross); } .c-keep { color: var(--keep); } .c-vor { color: var(--vor); } .c-ink2 { color: var(--ink2); }
 .hl { background: linear-gradient(transparent 62%, rgba(240, 140, 0, 0.28) 62%); padding: 0 2px; }
 .var { font-style: italic; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.08em; }
 
@@ -198,6 +200,11 @@ body.guide #guide { display: block; }
 #guide .gbar button.ghost { background: #fff; color: var(--ink); border: 1px solid var(--rule); }
 
 .proof-list li { font-size: 26px; margin-bottom: 16px; }
+
+/* locate slide: legend for the tested sides */
+.loclegend { display: flex; gap: 34px; font-size: 22px; color: var(--ink2); margin-top: 10px; }
+.loclegend span.it { display: inline-flex; align-items: center; gap: 10px; }
+.loclegend svg { width: 46px; height: 16px; flex: none; }
 </style>
 </head>
 <body class="">
@@ -317,17 +324,18 @@ body.guide #guide { display: block; }
   <h2>Walk towards the point</h2>
   <div class="row">
     <div class="col" style="width:540px">
-      <p>Start from an edge of the last inserted point. Keep <span class="var c-new">x</span> on the <b>left</b> of the current edge:</p>
+      <p>Start from an edge of the last inserted point. Test the sides of the current triangle, each directed so that the triangle is on its <b>left</b>:</p>
       <ul class="clean">
-        <li><span class="var">x</span> on the right? <b>Cross</b> the edge.</li>
-        <li>Otherwise try the other two sides of the triangle.</li>
-        <li><span class="var">x</span> on the left of all three sides: <b>found</b>.</li>
+        <li><span class="var c-new">x</span> on the <b class="c-cross">right</b> of a side? <b class="c-cross">Cross</b> it.</li>
+        <li><span class="var c-new">x</span> on the <b class="c-keep">left</b>? Try the next side.</li>
+        <li><span class="var c-new">x</span> on the <b class="c-keep">left</b> of all three sides: <b>found</b>.</li>
       </ul>
       <div class="callout" data-s="2">Cost = number of triangles crossed: about <b>√<span class="var">n</span></b> on random points <span class="c-ink2">(measured: 0.84 √<span class="var">n</span>)</span>.</div>
     </div>
     <div class="col grow">
       <div class="figure grow" id="locFig"></div>
-      <div class="status" id="locStatus" style="margin-top:10px"></div>
+      <div class="loclegend"><span class="it"><svg viewBox="0 0 46 16"><line x1="3" y1="8" x2="36" y2="8" stroke="var(--cross)" stroke-width="4.5" stroke-linecap="round"/><polygon points="45,8 30,1 30,15" fill="var(--cross)"/></svg><span><span class="var c-new">x</span> on the right: crossed</span></span><span class="it"><svg viewBox="0 0 46 16"><line x1="3" y1="8" x2="36" y2="8" stroke="var(--keep)" stroke-width="4.5" stroke-linecap="round"/><polygon points="45,8 30,1 30,15" fill="var(--keep)"/></svg><span><span class="var c-new">x</span> on the left: not crossed</span></span></div>
+      <div class="status" id="locStatus" style="margin-top:6px"></div>
     </div>
   </div>
   
@@ -503,7 +511,7 @@ body.guide #guide { display: block; }
 <div id="nav"><button id="bPrev" title="previous (←)">‹ prev</button><button id="bNext" title="next (→)">next ›</button><button id="bFull" title="full screen (F)">full screen</button></div>
 <div id="blank"></div><div id="jump"></div>
 
-<script>window.CONFIGS={"flip":{"pts":[[0.6789337885566056,0.11349459457211197],[0.4052540506236255,0.17822368017397822],[0.6379246928263456,0.41018373100087047],[0.4925712337717414,0.6576693954970688],[0.32670151884667575,0.38997449040412907],[0.22962628165259957,0.168502318514511],[0.5716025419533253,0.24687461619265377],[0.47285076323896646,0.47758763533085585]],"x":[0.4864852095488459,0.3100510278716683]},"walk":{"pts":[[0.934847230091691,0.03668306425213814],[0.8805056407582015,0.11100312392227352],[0.7883250813465565,0.2871608020924032],[0.7870175607968122,0.20149563544429838],[0.7848591911606491,0.0941884761210531],[0.7340403471607715,0.35929873602464796],[0.694215775700286,0.4809604585543275],[0.6878626316320151,0.22857286349870265],[0.672605398343876,0.1088399064168334],[0.653742249822244,0.4059671705309302],[0.6348445545881987,0.5454421440977604],[0.6107452695723623,0.2796743154525757],[0.6051943951752037,0.04477013532072306],[0.5950045161880553,0.46804217729717495],[0.5901040905155241,0.645225860560313],[0.5802324169781059,0.17769803615286947],[0.5453902340959758,0.561768521796912],[0.5167940596584231,0.37098139560781423],[0.5070761286187917,0.47541588157415393],[0.5007782280445099,0.06081079183146358],[0.4996500164270401,0.6880006129294635],[0.49792860820889473,0.779042038973421],[0.4756277643609792,0.2211782528925687],[0.469099318375811,0.6067748450860382],[0.4305504660587758,0.3711326280515641],[0.42814004444517195,0.1246391751524061],[0.42008694144897163,0.5336974411271512],[0.41469689295627177,0.6792953307833522],[0.4129177378490567,0.2829692015517503],[0.39932119008153677,0.04265772447921336],[0.3798304854426533,0.19753771903924644],[0.373355480376631,0.44205849270336334],[0.36820652056485415,0.6019882621988655],[0.3353211779613048,0.35066118674352764],[0.3311210717074573,0.5247579431906343],[0.32698599994182587,0.10685897860676051],[0.28595154895447195,0.20172384494915604],[0.27851112792268395,0.43055644623935224],[0.25666151684708893,0.03932833115570247],[0.2171544199809432,0.3157822181005031],[0.17980329575948417,0.08098957966081799],[0.17249055160209537,0.22226352657191456],[0.12662593298591673,0.14865945662371816],[0.06277514668181539,0.04159133632667363]],"x":[0.7585179045191035,0.13824482553638517]}};</script>
+<script>window.CONFIGS={"flip":{"pts":[[0.6789337885566056,0.11349459457211197],[0.4052540506236255,0.17822368017397822],[0.6379246928263456,0.41018373100087047],[0.4925712337717414,0.6576693954970688],[0.32670151884667575,0.38997449040412907],[0.22962628165259957,0.168502318514511],[0.5716025419533253,0.24687461619265377],[0.47285076323896646,0.47758763533085585]],"x":[0.4864852095488459,0.3100510278716683]},"walk":{"pts":[[0.934847230091691,0.03668306425213814],[0.8805056407582015,0.11100312392227352],[0.7883250813465565,0.2871608020924032],[0.7870175607968122,0.20149563544429838],[0.7848591911606491,0.0941884761210531],[0.7340403471607715,0.35929873602464796],[0.694215775700286,0.4809604585543275],[0.6878626316320151,0.22857286349870265],[0.672605398343876,0.1088399064168334],[0.653742249822244,0.4059671705309302],[0.6348445545881987,0.5454421440977604],[0.6107452695723623,0.2796743154525757],[0.6051943951752037,0.04477013532072306],[0.5950045161880553,0.46804217729717495],[0.5901040905155241,0.645225860560313],[0.5802324169781059,0.17769803615286947],[0.5453902340959758,0.561768521796912],[0.5167940596584231,0.37098139560781423],[0.5070761286187917,0.47541588157415393],[0.5007782280445099,0.06081079183146358],[0.4996500164270401,0.6880006129294635],[0.49792860820889473,0.779042038973421],[0.4756277643609792,0.2211782528925687],[0.469099318375811,0.6067748450860382],[0.4305504660587758,0.3711326280515641],[0.42814004444517195,0.1246391751524061],[0.42008694144897163,0.5336974411271512],[0.41469689295627177,0.6792953307833522],[0.4129177378490567,0.2829692015517503],[0.39932119008153677,0.04265772447921336],[0.3798304854426533,0.19753771903924644],[0.373355480376631,0.44205849270336334],[0.36820652056485415,0.6019882621988655],[0.3311210717074573,0.5247579431906343],[0.32698599994182587,0.10685897860676051],[0.28595154895447195,0.20172384494915604],[0.27851112792268395,0.43055644623935224],[0.25666151684708893,0.03932833115570247],[0.2171544199809432,0.3157822181005031],[0.17980329575948417,0.08098957966081799],[0.17249055160209537,0.22226352657191456],[0.12662593298591673,0.14865945662371816],[0.06277514668181539,0.04159133632667363],[0.3353211779613048,0.35066118674352764]],"x":[0.6707090571522714,0.28238044821191577]}};</script>
 <script>// Line-by-line JavaScript port of Lischinski's quad-edge Delaunay code
 // (Graphics Gems IV, gemsiv/delaunay/quadedge.C), used by the playground.
 // Directed edges are integers: id = 4*quad + num, exactly like Edge::num in the C++.
@@ -869,11 +877,12 @@ body.guide #guide { display: block; }
       const i0 = this.eng.events.length;
       this.eng.insertSite(x, y);
       const ev = this.eng.events.slice(i0);
-      const r = { pre, walk: [], ops: [], v: -1, x: [x, y], located: null, end: null };
+      const r = { pre, walk: [], locs: [], ops: [], v: -1, x: [x, y], located: null, end: null };
       for (const e of ev) {
         if (e.t === "loc") {
           if (!r.start) r.start = [e.a, e.b];
           const c = pre.left.get(e.a + "," + e.b);
+          if (c !== undefined) r.locs.push({ a: e.a, b: e.b, c, rule: e.rule });
           if (c !== undefined) {
             const tri = [e.a, e.b, c], last = r.walk[r.walk.length - 1];
             if (!last || key(last[0], last[1]) + last[2] !== key(tri[0], tri[1]) + tri[2] || true) r.walk.push(tri);
@@ -1366,14 +1375,47 @@ body.guide #guide { display: block; }
   }
 
   // ======================================================= 7. locate
+  // The sides the walk tests, each oriented with the current triangle on its left:
+  // x on the right of a side -> the walk crosses it; x on the left -> it stays.
+  // (The code also re-tests, at every step, the side it has just come through; that repeat is not drawn.)
+  function walkTests(r) {
+    const out = [], crossed = new Set();
+    let step = -1, prev = null;
+    for (const { a, b, c, rule } of r.locs) {
+      const k = [a, b, c].slice().sort((u, w) => u - w).join(",");
+      if (k !== prev) { step++; prev = k; }
+      if (rule === "hit") continue;
+      const add = (from, to, cr) => {
+        const kk = key(from, to);
+        if (cr) crossed.add(kk); else if (crossed.has(kk)) return;
+        out.push({ step, from, to, crossed: cr });
+      };
+      add(a, b, rule === "sym"); if (rule === "sym") continue;      // e
+      add(c, a, rule === "onext"); if (rule === "onext") continue;  // e.Onext (side a-c)
+      add(b, c, rule === "dprev");                                  // e.Dprev (side b-c)
+    }
+    return out;
+  }
+  function sideArrow(sc, k, p, q, color) {
+    const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, g = 9;
+    sc.put(k, "line", { x1: p[0] + ux * g, y1: p[1] + uy * g, x2: q[0] - ux * g, y2: q[1] - uy * g, stroke: color, "stroke-width": 4.5, "stroke-linecap": "round" });
+    const t = L * 0.5 + 8, tip = [p[0] + ux * t, p[1] + uy * t];
+    arrowHead(sc, k + "h", p, tip, color, 16);
+  }
+
   S.locate = {
     enter(sec) {
       if (!this.built) {
         const host = sec.querySelector("#locFig");
         const { svg, w, h } = figSvg(host);
-        this.map = bigMap(w, h);
         this.L = layers(svg, ["back", "mesh", "top"]);
         this.cfg = buildConfig(C.walk.pts, C.walk.x);
+        this.tests = walkTests(this.cfg.r);
+        // frame the walk (its triangles and x) so the tested sides are large enough to read
+        const { r, P } = this.cfg, xs = [r.x[0]], ys = [r.x[1]];
+        r.walk.forEach((t) => t.forEach((v) => { xs.push(P[v][0]); ys.push(P[v][1]); }));
+        const pad = 0.05;
+        this.map = G.mapper([Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad], [10, 10, w - 20, h - 20]);
         this.status = sec.querySelector("#locStatus");
         this.built = true;
       }
@@ -1389,13 +1431,14 @@ body.guide #guide { display: block; }
       L.topS.begin();
       const cents = r.walk.slice(0, nWalk).map((t) => map([(P[t[0]][0] + P[t[1]][0] + P[t[2]][0]) / 3, (P[t[0]][1] + P[t[1]][1] + P[t[2]][1]) / 3]));
       if (cents.length > 1) L.topS.put("path", "polyline", { points: cents.map((p) => p.join(",")).join(" "), fill: "none", stroke: "var(--walk)", "stroke-width": 3.5, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": "2 7" });
+      this.tests.forEach((t, i) => { if (t.step < nWalk) sideArrow(L.topS, "t" + i, map(P[t.from]), map(P[t.to]), t.crossed ? "var(--cross)" : "var(--keep)"); });
       const s0 = map(P[r.start[0]]), s1 = map(P[r.start[1]]);
-      arrow(L.topS, "start", s0, s1, "var(--walk)", 6, 8, 10);
+      if (nWalk === 0) arrow(L.topS, "start", s0, s1, "var(--walk)", 6, 8, 10);
       const ids = []; for (let i = 3; i < P.length; i++) if (i !== v) ids.push(i);
       G.drawPoints(L.topS, map, P, ids, { r: 5.5 });
       const xp = map(r.x);
       L.topS.put("x", "circle", { cx: xp[0], cy: xp[1], r: 10, fill: "var(--newpt)", stroke: "var(--paper)", "stroke-width": 3 });
-      label(L.topS, "xl", xp, "x", 0, -18);
+      label(L.topS, "xl", xp, "x", 0, 40);
       label(L.topS, "sl", s0, "start", -6, 32, "blabel");
       L.topS.m.get("sl").setAttribute("fill", "var(--walk)");
       L.topS.end();
