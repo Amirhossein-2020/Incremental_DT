@@ -1653,9 +1653,11 @@ body.guide #guide { display: block; }
           this.draw(after, { circles: [Object.assign({}, c0, { stroke: "var(--ink3)", w: 2, op: 0.5 }), Object.assign({}, c, { fill: "var(--legal-wash)", stroke: "var(--legal)", w: 3.2 })],
             style: (a, b, kk) => (kk === k2 && t >= 1 ? { stroke: "var(--legal)", width: 6 } : spokeStyle(a, b)), names });
         };
-        this.status.innerHTML = "The old circle of <span class='var'>abc</span> was empty and contains <span class='var'>x</span>. Shrink it through <span class='var'>a</span> until it touches <span class='var'>x</span>.";
-        if (dir === 1) this.anim.seq([[500, () => frame(0)], [1700, (t) => frame(G.ease(t))], [10, () => { frame(1); this.status.innerHTML += " ⇒ <b class='c-legal'>empty circle through x and a: xa is a Delaunay edge.</b>"; }]]);
-        else { frame(1); this.status.innerHTML += " ⇒ <b class='c-legal'>empty circle through x and a: xa is a Delaunay edge.</b>"; }
+        const base3 = "The old circle of <span class='var'>abc</span> was empty and contains <span class='var'>x</span>. Shrink it through <span class='var'>a</span> until it touches <span class='var'>x</span>.";
+        const done3 = base3 + " ⇒ <b class='c-legal'>empty circle through x and a: xa is a Delaunay edge.</b>";
+        this.status.innerHTML = base3;
+        if (dir === 1) this.anim.seq([[500, () => frame(0)], [1700, (t) => frame(G.ease(t))], [10, () => { frame(1); this.status.innerHTML = done3; }]]);
+        else { frame(1); this.status.innerHTML = done3; }
         return;
       }
       if (k === 4) {
@@ -1668,9 +1670,11 @@ body.guide #guide { display: block; }
           this.draw(t >= 1 ? st.edges : st.before, { circles: [Object.assign({}, c0, { stroke: "var(--bad)", w: 2, op: 0.55 }), Object.assign({}, c, { fill: "var(--legal-wash)", stroke: "var(--legal)", w: 3.2 })],
             style: (a, b, kk) => (kk === k2 ? { stroke: "var(--legal)", width: 6 } : spokeStyle(a, b)), names });
         };
-        this.status.innerHTML = "A flip: the circle of <span class='var'>abd</span> was empty and contains <span class='var'>x</span>. Shrink it through <span class='var'>d</span>.";
-        if (dir === 1) this.anim.seq([[500, () => frame(0)], [1700, (t) => frame(G.ease(t))], [10, () => { frame(1); this.status.innerHTML += " ⇒ <b class='c-legal'>xd is a Delaunay edge.</b>"; }]]);
-        else { frame(1); this.status.innerHTML += " ⇒ <b class='c-legal'>xd is a Delaunay edge.</b>"; }
+        const base4 = "A flip: the circle of <span class='var'>abd</span> was empty and contains <span class='var'>x</span>. Shrink it through <span class='var'>d</span> until it touches <span class='var'>x</span>.";
+        const done4 = base4 + " ⇒ <b class='c-legal'>empty circle through x and d: xd is a Delaunay edge.</b>";
+        this.status.innerHTML = base4;
+        if (dir === 1) this.anim.seq([[500, () => frame(0)], [1700, (t) => frame(G.ease(t))], [10, () => { frame(1); this.status.innerHTML = done4; }]]);
+        else { frame(1); this.status.innerHTML = done4; }
         return;
       }
       const around = sim.eng.faces().filter((f) => f.length === 3 && f.includes(v) && f.every((u) => u >= 3)).map((f) => Object.assign(G.circ(P[f[0]], P[f[1]], P[f[2]]), { w: 2, op: 0.6, dash: "6 6" }));
