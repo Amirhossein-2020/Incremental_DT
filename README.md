@@ -2,7 +2,7 @@
 
 Students' lesson for **Network Algorithms** (Prof. Tiziana Calamoneri, Sapienza University of Rome, A.Y. 2026/27), by Amirhossein Khishvand.
 
-The paper: **Dani Lischinski, "Incremental Delaunay Triangulation", in *Graphics Gems IV*, Academic Press, 1994**. It builds the Delaunay triangulation of a set of points by inserting them one at a time (locate, connect, flip), on top of Guibas and Stolfi's quad-edge data structure, and it comes with complete C++ code.
+The paper: **Dani Lischinski, "Incremental Delaunay Triangulation", in *Graphics Gems IV*, Academic Press, 1994**. It builds the Delaunay triangulation of a set of points by inserting them one at a time (locate, connect, flip), on top of Guibas and Stolfi's quad-edge data structure, and it comes with complete C++ code. That code is built on the pseudocode of L. Guibas and J. Stolfi, "Primitives for the manipulation of general subdivisions and the computation of Voronoi diagrams", *ACM Transactions on Graphics* 4(2), 1985.
 
 This repository contains:
 
