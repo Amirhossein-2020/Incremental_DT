@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial import ConvexHull
 
-from harness import (HERE, compare_with_qhull, empty_circle_violations, illegal_edges, incircle_exact,
+from harness import (HERE, bad_input, compare_with_qhull, empty_circle_violations, illegal_edges, incircle_exact,
                      run_final, run_original, run_stats, run_trace, triangles)
 
 RESULTS = HERE.parent / "results"
@@ -159,15 +159,6 @@ summary["enclosing"] = rows
 
 
 # ---------------------------------------------------------------- 5. a bad input: Θ(n) flips per insertion
-def bad_input(n, rng):
-    """Half the points on a convex arc, then points coming in from the right towards it."""
-    m = n // 2
-    y = rng.uniform(0.1, 0.9, m)
-    left = [(0.1 + 0.25 * (0.16 - (v - 0.5) ** 2), v) for v in y]
-    right = [(x, 0.5 + rng.uniform(-0.003, 0.003)) for x in np.linspace(0.95, 0.7, n - m)]
-    return left + right
-
-
 rows = []
 for n in [100, 200, 400, 800, 1600, 3200]:
     r = np.random.default_rng(5 + n)

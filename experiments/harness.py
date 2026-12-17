@@ -12,6 +12,16 @@ WORK = HERE / "work"          # scratch input files (not committed)
 WORK.mkdir(exist_ok=True)
 
 
+def bad_input(n, rng):
+    """Adversarial input: half the points on a convex arc, then points arriving from the right
+    along a nearly horizontal line, each one closer to the arc than the previous one."""
+    m = n // 2
+    y = rng.uniform(0.1, 0.9, m)
+    left = [(0.1 + 0.25 * (0.16 - (v - 0.5) ** 2), v) for v in y]
+    right = [(x, 0.5 + rng.uniform(-0.003, 0.003)) for x in np.linspace(0.95, 0.7, n - m)]
+    return left + right
+
+
 def write_points(path, pts, bbox=None):
     """One "x y" per line; an optional first line "B ax ay bx by cx cy" sets the enclosing triangle."""
     with open(path, "w") as f:

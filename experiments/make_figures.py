@@ -7,12 +7,14 @@ Needs matplotlib. Uses the Inter font if it is installed, else the default font.
 import csv
 from pathlib import Path
 
+import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 
 HERE = Path(__file__).resolve().parent
+from harness import bad_input
 RESULTS = HERE.parent / "results"
 FIG = RESULTS / "figures"
 FIG.mkdir(exist_ok=True)
@@ -122,3 +124,34 @@ point_label(ax, n[3], bad[3], f"adversarial input: {bad[-1]:,} at n = {n[-1]:,}"
 point_label(ax, n[2], rnd[2], f"random input: {rnd[-1]:,} at n = {n[-1]:,} (≈ 3n)", BLUE, dx=6, dy=-30, ha="left")
 ax.set_ylim(100, 3e6)
 save(fig, "bad_input.svg")
+
+# 5. What the adversarial input looks like (small instance, same generator) ---------------------
+from scipy.spatial import Delaunay
+n = 24
+P = np.array(bad_input(n, np.random.default_rng(142)))   # a small instance, chosen so the arc points are well spread
+m, last = n // 2, n - 1
+fig, ax = plt.subplots(figsize=(7.2, 5.4))
+ax.grid(False)
+for sp in ax.spines.values():
+    sp.set_visible(False)
+ax.set_xticks([]); ax.set_yticks([])
+tri = Delaunay(P)
+seen = set()
+for t in tri.simplices:
+    for k in range(3):
+        a, b = sorted((t[k], t[(k + 1) % 3]))
+        if (a, b) in seen:
+            continue
+        seen.add((a, b))
+        fan = last in (a, b)
+        ax.plot(*P[[a, b]].T, color=ORANGE if fan else GRID, lw=2.2 if fan else 1.2, zorder=2 if fan else 1)
+ax.scatter(*P[:m].T, s=40, color=INK, zorder=3, edgecolors=SURFACE, linewidths=1.2)
+ax.scatter(*P[m:last].T, s=40, color=BLUE, zorder=3, edgecolors=SURFACE, linewidths=1.2)
+ax.scatter(*P[last], s=110, color=ORANGE, zorder=4, edgecolors=SURFACE, linewidths=2)
+ax.annotate("", xy=(0.72, 0.56), xytext=(0.95, 0.56), arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=2, mutation_scale=18))
+ax.text(0.835, 0.585, "arrive one by one", color=BLUE, ha="center", fontsize=14, fontweight="semibold")
+ax.text(0.04, 0.99, "half the points on a slightly convex arc", color=INK, fontsize=14, fontweight="semibold", va="top")
+ax.text(0.71, 0.44, "the newest point is joined\nto every point of the arc", color=ORANGE, fontsize=14, fontweight="semibold", ha="left", va="top")
+ax.set_xlim(0, 1.1); ax.set_ylim(0.05, 1.0); ax.set_aspect("equal")
+ax.set_title(f"The adversarial input ({n} points)")
+save(fig, "adversarial_input.svg")

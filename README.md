@@ -68,7 +68,7 @@ The counters come from `experiments/instrumented/`, a copy of `quadedge.C` and `
 | Cost per insertion, uniform random points | walk ≈ 0.84 √n triangles; ≈ 9.0 tests and ≈ 3.0 flips per point at every n up to 30,000 | `cost_per_insertion*.csv` |
 | Insertion order (n = 10,000) | random: walk 84.5, flips 3.0 · sorted by x: walk 30.1, flips 5.8 · Hilbert curve: walk 3.3, flips 4.2 | `insertion_order.csv` |
 | Size of the enclosing triangle (300 points) | paper's triangle: 7 Delaunay edges near the hull missing · 2×: 4 · 5×: 1 · 10×: 0 | `enclosing_triangle.csv` |
-| Adversarial input | up to 1,573 flips for a single point at n = 3,200; the `float` build does not finish for n ≥ 400 | `bad_input.csv` |
+| Adversarial input (half the points on a convex arc, the rest arriving from the right) | up to 1,573 flips for a single point at n = 3,200; the `float` build does not finish for n ≥ 400 | `bad_input.csv` |
 | A wrong sign in `float` | on 250 points on two vertical lines, insertion 121 gets the circle test wrong (float value +2.3·10⁻¹⁰, exact value −4.6·10⁻¹⁰) | `float_failure.json` |
 
 ![Cost of one insertion](results/figures/cost_per_insertion.svg)
@@ -77,7 +77,9 @@ The counters come from `experiments/instrumented/`, a copy of `quadedge.C` and `
 
 ![Enclosing triangle](results/figures/enclosing_triangle.svg)
 
-![Adversarial input](results/figures/bad_input.svg)
+![What the adversarial input looks like](results/figures/adversarial_input.svg)
+
+![Adversarial input: total flips](results/figures/bad_input.svg)
 
 ## Notes on the original code
 
