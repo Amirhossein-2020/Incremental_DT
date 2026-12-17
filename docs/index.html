@@ -206,6 +206,10 @@ body.guide #guide { display: block; }
 .loclegend span.it { display: inline-flex; align-items: center; gap: 10px; }
 .loclegend svg { width: 46px; height: 16px; flex: none; }
 .footnote { position: absolute; left: 96px; bottom: 62px; margin: 0; }
+.speed { display: flex; align-items: stretch; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; }
+.speed span { font: 600 15px var(--font); color: var(--ink3); padding: 0 10px; display: flex; align-items: center; }
+.btnrow .speed button { border: 0; border-left: 1px solid var(--rule); border-radius: 0; padding: 8px 12px; font-size: 16px; }
+.btnrow .speed button.on { background: var(--ink); color: #fff; }
 </style>
 </head>
 <body class="">
@@ -294,7 +298,7 @@ body.guide #guide { display: block; }
       <div class="figure grow interactive" id="ideaFig"></div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
         <div class="status" id="ideaStatus"></div>
-        <div class="btnrow" style="margin:0"><button id="ideaReset">Restart</button></div>
+        <div class="btnrow" style="margin:0"><div class="speed" id="ideaSpeed"><span>Speed</span><button data-r="0.25">0.25×</button><button data-r="0.5">0.5×</button><button data-r="1" class="on">1×</button></div><button id="ideaReset">Restart</button></div>
       </div>
       <div class="hint">Running live: the paper's algorithm, ported line by line to JavaScript.</div>
     </div>
@@ -794,6 +798,7 @@ body.guide #guide { display: block; }
     constructor() { this.ids = new Set(); this.timers = new Set(); }
     tween(ms, fn, done) {
       const t0 = performance.now(), self = this;
+      ms = ms / (this.rate || 1);
       if (G.reduced) ms = Math.min(ms, 1);
       let id;
       function frame(now) {
@@ -804,7 +809,7 @@ body.guide #guide { display: block; }
       }
       id = requestAnimationFrame(frame); this.ids.add(id);
     }
-    wait(ms, fn) { const id = setTimeout(() => { this.timers.delete(id); fn(); }, G.reduced ? 0 : ms); this.timers.add(id); }
+    wait(ms, fn) { ms = ms / (this.rate || 1); const id = setTimeout(() => { this.timers.delete(id); fn(); }, G.reduced ? 0 : ms); this.timers.add(id); }
     seq(items, done) {   // items: [ [ms, fn(t)] | [ms] (pause) ] run one after another
       const run = (i) => {
         if (i >= items.length) { if (done) done(); return; }
@@ -1178,10 +1183,16 @@ body.guide #guide { display: block; }
           this.user.push(p);
           if (!this.busy) this.next();
         });
-        sec.querySelector("#ideaReset").onclick = () => this.restart();
+        sec.querySelector("#ideaReset").onclick = (ev) => { ev.currentTarget.blur(); this.restart(); };
+        const speedBtns = [...sec.querySelectorAll("#ideaSpeed button")];
+        speedBtns.forEach((b) => b.onclick = () => {
+          this.rate = +b.dataset.r; if (this.anim) this.anim.rate = this.rate;
+          speedBtns.forEach((o) => o.classList.toggle("on", o === b)); b.blur();
+        });
         this.status = sec.querySelector("#ideaStatus");
       }
       this.anim = new G.Anim();
+      this.anim.rate = this.rate || 1;
       this.restart();
     },
     restart() {
@@ -1216,7 +1227,7 @@ body.guide #guide { display: block; }
     next() {
       let p = this.user.shift();
       if (!p) p = this.queue.shift();
-      if (!p) { this.busy = false; this.status.innerHTML = `Done: <b>${this.count}</b> points, Delaunay after every insertion.`; this.anim.wait(3500, () => this.restart()); return; }
+      if (!p) { this.busy = false; this.status.innerHTML = `Done: <b>${this.count}</b> points, always Delaunay.`; this.anim.wait(3500, () => this.restart()); return; }
       this.busy = true;
       const r = this.sim.insert(p[0], p[1]);
       if (!r.end || r.end.dup) { this.next(); return; }
